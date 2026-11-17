@@ -1,0 +1,31 @@
+/* Secciones */
+section{padding:clamp(2rem,5vw,3.5rem) 0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;border-bottom:4px solid var(--ink);padding-bottom:.5rem;margin-bottom:1.4rem}
+.sh h2{font-size:clamp(2.4rem,6vw,4rem)}
+.sh a,.sh span{font-weight:700}
+
+/* Lista de novedades (tipo lista de envío) */
+.list{list-style:none;padding:0}
+.list a{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.3rem 1.5rem;align-items:baseline;padding:1rem .5rem;border-bottom:2px dashed var(--ink);text-decoration:none}
+.list a:hover{background:var(--label)}
+.list time{color:var(--soft);font-variant-numeric:tabular-nums}
+.list h3{font-size:1.7rem}
+.list em{font-style:normal;font-weight:600}
+
+/* Programación */
+.tw{overflow-x:auto;background:var(--label);box-shadow:0 0 0 3px var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:780px}
+th,td{padding:.7rem .8rem;text-align:left;border:1px solid var(--kraft-d)}
+th{background:var(--ink);color:var(--kraft);font:900 1.2rem/1 'Big Shoulders Stencil Display',Impact,sans-serif;text-transform:uppercase}
+th.today{background:var(--fork);color:var(--ink)}
+td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.now{background:var(--fork);font-weight:700}
+
+/* Radioteca y sesiones */
+.embeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.embeds iframe{width:100%;border:0;display:block;background:var(--label)}
+.embeds .yt{aspect-ratio:16/9}
+.ph{display:grid;place-items:center;min-height:180px;padding:1rem;text-align:center;border:3px dashed var(--ink)}
+
+footer{background:var(--ink);color:var(--label);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}

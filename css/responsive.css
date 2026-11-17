@@ -1,0 +1,4 @@
+/* Pantallas chicas y movimiento reducido */
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:2.5rem}.player{transform:none}}
+@media(max-width:640px){.list a{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}

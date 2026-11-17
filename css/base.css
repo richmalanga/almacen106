@@ -1,0 +1,10 @@
+/* Base: variables, reset y tipografía */
+:root{--kraft:#c8a46e;--kraft-d:#a98448;--ink:#16130f;--label:#f4efe3;--fork:#e8530e;--pallet:#1c3faa;--soft:#4a3d28;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--kraft) repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 2px,transparent 2px 7px);color:var(--ink);font:400 1rem/1.6 Archivo,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pallet);outline-offset:3px}
+header :focus-visible,footer :focus-visible{outline-color:var(--label)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+h1,h2,h3,.logo{font-family:'Big Shoulders Stencil Display',Impact,'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95}

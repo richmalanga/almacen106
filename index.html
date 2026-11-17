@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- HTTPS: el navegador convierte cualquier recurso http:// en https:// -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<title>Almacén 106 – Radio en línea</title>
+<meta name="description" content="Almacén 106: radio en línea con música nueva, programas de autor y sesiones en vivo.">
+<meta name="theme-color" content="#16130f">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="js/https.js"></script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio"><img src="img/logo.svg" alt="" width="35" height="35">Almacén 106</a>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#programacion">Programación</a>
+      <a href="#radioteca">Radioteca</a>
+      <a href="#sesiones">Sesiones</a>
+      <a href="https://tienda.tu-dominio.com" target="_blank" rel="noopener">Tienda</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://twitch.tv/TU_USUARIO" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://tiktok.com/@TU_USUARIO" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://youtube.com/@TU_USUARIO" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div>
+      <h1>Almacén<span>106</span></h1>
+      <p>Radio en línea con música nueva, programas de autor y sesiones en vivo.</p>
+    </div>
+
+    <div class="player" id="player">
+      <div class="head"><i class="led"></i>Señal en vivo
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="track">
+        <small id="artist">Almacén 106</small>
+        <strong id="title">Transmisión en vivo</strong>
+      </div>
+      <div class="ctrl">
+        <button id="play" aria-label="Reproducir">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <label class="vol">Volumen
+          <input id="vol" type="range" min="0" max="1" step=".01" value=".8">
+        </label>
+      </div>
+      <div class="code" aria-hidden="true"></div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+
+  <section class="wrap" id="novedades">
+    <div class="sh"><h2>Recién llegado</h2><a href="#"></a></div>
+    <ul class="list">
+      <li><a href="#"><time datetime="2026-11-09">9 nov 2026</time><h3>Cinco discos que entraron esta semana</h3><em>Reseñas</em></a></li>
+      <li><a href="#"><time datetime="2026-11-06">6 nov 2026</time><h3>Primeras sessiones</h3><em>Sesión</em></a></li>
+      <li><a href="#"><time datetime="2026-11-04">4 nov 2026</time><h3>Lo que sonó en el turno de la tarde</h3><em>Playlist</em></a></li>
+      <li><a href="#"><time datetime="2026-11-02">2 nov 2026</time><h3>Convocatoria: manda tu demo a la bodega</h3><em>Aviso</em></a></li>
+      <li><a href="#"><time datetime="2026-10-30">30 oct 2026</time><h3>Entrevista con la banda de la semana</h3><em>Entrevista</em></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="programacion">
+    <div class="sh"><h2>Programación</h2><span>Lunes a viernes · horario del centro de México</span></div>
+    <div class="tw"><table id="tabla"></table></div>
+  </section>
+
+  <section class="wrap" id="radioteca">
+    <div class="sh"><h2>Radioteca</h2><a href="https://open.spotify.com" target="_blank" rel="noopener">Escucha más en Spotify</a></div>
+    <div class="embeds" id="spotify"></div>
+  </section>
+
+  <section class="wrap" id="sesiones">
+    <div class="sh"><h2>Sesiones</h2><a href="https://youtube.com/@TU_USUARIO" target="_blank" rel="noopener">Ver el canal</a></div>
+    <div class="embeds" id="youtube"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fl">
+    <p>desde Puebla para todxs</p>
+    <p>© 2026 Almacén 106</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/player.js"></script>
+<script src="js/programacion.js"></script>
+<script src="js/embeds.js"></script>
+
+</body>
+</html>
