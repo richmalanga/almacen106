@@ -1,42 +1,42 @@
-/* ====== Reproductor ====== */
+﻿/* Reproductor local en modo transmisión simulada */
 const pl = $('#player'), btn = $('#play'), msg = $('#msg'), audio = new Audio();
-audio.preload = 'none';
-audio.volume = .8;
+audio.preload = 'metadata';
+audio.loop = true;
+audio.volume = 0.8;
+audio.src = CONFIG.streamUrl;
 
 function setTrack(artist, title) {
-  $('#artist').textContent = artist;
-  $('#title').textContent = title;
-  if ('mediaSession' in navigator) {
+  const artistEl = $('#artist'), titleEl = $('#title');
+  if (artistEl) artistEl.textContent = artist;
+  if (titleEl) titleEl.textContent = title;
+  if ('mediaSession' in navigator && 'MediaMetadata' in window) {
     navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: CONFIG.name });
   }
 }
 
-btn.addEventListener('click', () => {
+btn.addEventListener('click', async () => {
   msg.textContent = '';
   if (audio.paused) {
     msg.textContent = 'Conectando…';
-    audio.src = CONFIG.streamUrl;
-    audio.play().catch(() => { msg.textContent = 'No se pudo conectar con la transmisión. Intenta de nuevo.'; });
+    try { await audio.play(); }
+    catch { msg.textContent = 'No se pudo reproducir el audio. Intenta de nuevo.'; }
   } else {
     audio.pause();
-    audio.removeAttribute('src'); // corta la descarga del stream en vivo
-    audio.load();
   }
 });
-audio.addEventListener('playing', () => { pl.classList.add('on'); btn.setAttribute('aria-label', 'Pausar'); msg.textContent = ''; });
-audio.addEventListener('pause', () => { pl.classList.remove('on'); btn.setAttribute('aria-label', 'Reproducir'); });
-audio.addEventListener('error', () => {
-  if (audio.getAttribute('src')) msg.textContent = 'La transmisión no responde. Revisa la URL del stream en CONFIG.';
-});
-$('#vol').addEventListener('input', e => { audio.volume = e.target.value; });
 
-async function poll() {
-  if (!CONFIG.nowPlayingUrl) return;
-  try {
-    const d = await (await fetch(CONFIG.nowPlayingUrl)).json();
-    const s = d.now_playing.song;
-    setTrack(s.artist, s.title);
-  } catch (e) { /* si falla, se conserva el último dato */ }
-}
-poll();
-setInterval(poll, 15000);
+audio.addEventListener('playing', () => {
+  pl.classList.add('on');
+  btn.setAttribute('aria-label', 'Pausar');
+  msg.textContent = 'Al aire · transmisión simulada';
+});
+audio.addEventListener('pause', () => {
+  pl.classList.remove('on');
+  btn.setAttribute('aria-label', 'Reproducir');
+  msg.textContent = 'Transmisión pausada';
+});
+audio.addEventListener('error', () => {
+  msg.textContent = 'No se pudo cargar el archivo de audio.';
+});
+$('#vol').addEventListener('input', e => { audio.volume = Number(e.target.value); });
+setTrack('Almacén 106 · En directo', 'Transmisión en vivo');
